@@ -1,0 +1,19 @@
+# Rails
+/.bundle
+/log/*
+/tmp
+!/log/.keep
+!/tmp/.keep
+/storage/*
+/public/assets
+/node_modules
+.byebug_history
+coverage
+
+# Credentials and env
+/config/master.key
+.env
+.env.*
+
+# macOS
+.DS_Store

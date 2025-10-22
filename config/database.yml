@@ -1,0 +1,17 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS", 10) %>
+
+development:
+  <<: *default
+  database: myapp_development
+
+test:
+  <<: *default
+  database: myapp_test
+
+production:
+  <<: *default
+  # Use DATABASE_URL in production (e.g. postgres://USER:PASSWORD@HOST:PORT/DB)
+  url: <%= ENV["DATABASE_URL"] %>
