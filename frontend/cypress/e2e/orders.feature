@@ -1,29 +1,3 @@
-# ========================================================================
-# DEMO VIDEO RECORDING INSTRUCTIONS:
-# ========================================================================
-# 
-# STEP 1 - FIRST RUN (RED/FAIL):
-#   1. Run: npx cypress open
-#   2. Select this feature file (orders.feature)
-#   3. Watch the tests FAIL ❌
-#   4. Show the failure in Cypress UI (red indicators)
-#   5. The test will fail because of the intercept in orders.steps.ts
-#
-# STEP 2 - FIX THE CODE:
-#   1. Open: cypress/e2e/orders.steps.ts
-#   2. Find the line marked: // 🔴 REMOVE THIS LINE AFTER FIRST RUN
-#   3. Delete (or comment out) that cy.intercept line
-#   4. Save the file
-#
-# STEP 3 - SECOND RUN (GREEN/PASS):
-#   1. Re-run the same test in Cypress
-#   2. Watch the tests PASS ✅
-#   3. Show the green checkmarks
-#   4. Celebrate! 🎉
-#
-# This demonstrates the TDD/BDD workflow: Red → Green → Refactor
-# ========================================================================
-
 Feature: Orders
   As a user
   I want to manage orders
