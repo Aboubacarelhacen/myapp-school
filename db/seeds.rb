@@ -20,14 +20,18 @@ p3 = r2.products.create!(name: "California Roll", description: "Crab and avocado
 p4 = r2.products.create!(name: "Salmon Nigiri", description: "Fresh salmon", price: 3.50)
 
 # Orders with items
-o1 = u1.orders.create!(status: "pending", total: 0)
+o1 = u1.orders.create!(status: "pending", total: 0, customer_name: "John Doe")
 o1.order_items.create!(product: p3, quantity: 2, unit_price: p3.price)
 o1.order_items.create!(product: p4, quantity: 4, unit_price: p4.price)
 o1.recalculate_total!
 
-o2 = u2.orders.create!(status: "paid", total: 0)
+o2 = u2.orders.create!(status: "paid", total: 0, customer_name: "Jane Smith")
 o2.order_items.create!(product: p1, quantity: 1, unit_price: p1.price)
 o2.order_items.create!(product: p2, quantity: 2, unit_price: p2.price)
 o2.recalculate_total!
+
+o3 = Order.create!(status: "shipped", total: 150.75, customer_name: "Alice Johnson")
+o4 = Order.create!(status: "pending", total: 89.99, customer_name: "Bob Williams")
+o5 = Order.create!(status: "paid", total: 250.00, customer_name: "Charlie Brown")
 
 puts "Seeded: #{User.count} users, #{Restaurant.count} restaurants, #{Product.count} products, #{Order.count} orders."
